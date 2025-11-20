@@ -1,33 +1,34 @@
 
+let grow = 0;
+let btn = document.querySelector('button');
+let h2 = document.querySelector('h2');
+let inner = document.querySelector('.inner');
+let h3 = document.querySelector('h3');
 
-let btn = document.querySelector ("button");
-let main = document.querySelector ('main');
-var arr = ['Hey! I am Yograj','Sheryians is Best.','I am a prodevloper','harsh bhaiya is great.','JS is Love','Keep practicing guys...']
+btn.addEventListener('click', function(){
 
+    btn.style.pointerEvents = 'none'
 
-btn.addEventListener ("click", function (){
-    let h1 = document.createElement("h1");
-
-    let x = Math.random()*80;
-    let y = Math.random()*80;
-    let rot = Math.random()*360;
-    let scl = Math.random()*3;
-    let c1 = Math.random()*256;
-    let c2 = Math.random()*256;
-    let c3 = Math.random()*256;
+    let num = 50 + Math.floor(Math.random()*50)
     
-    let a = Math.floor(Math.random()*arr.length);
-    h1.innerHTML = arr[a]
+    // console.log('Your file will be downloaded in', num/10, 'seconds');
+    h3.innerHTML = `Your file will be downloaded in ${num/10} seconds`
 
-    h1.style.position = "absolute"
-    h1.style.left = x+"%"
-    h1.style.top = y+'%'
-    h1.style.rotate = rot+'deg'
-    h1.style.scale = scl
-    h1.style.color = `rgb(${c1}, ${c2}, ${c3})`;
+    
+    let int = setInterval(() => {
+        
+        grow++
+        h2.innerHTML = grow+ '%'
+        inner.style.width = grow+'%'
+    }, num);
 
-    main.appendChild(h1);
+    setTimeout(function (){
+        clearInterval(int);
+        btn.innerHTML = 'Downloaded'
+        btn.style.opacity = '0.5'
+    }, num*100);
 })
+
 
 
 
